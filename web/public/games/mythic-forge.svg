@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="Mythic Forge cover">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="45%" stop-color="#3b0764"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <radialGradient id="fire" cx="50%" cy="70%" r="45%">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="25%" stop-color="#fb923c"/>
+      <stop offset="70%" stop-color="#9a3412" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#111827" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#sky)"/>
+  <circle cx="450" cy="860" r="260" fill="url(#fire)"/>
+  <path d="M0 920 L180 760 L320 840 L470 620 L610 800 L760 700 L900 880 L900 1200 L0 1200 Z" fill="#1f2937"/>
+  <path d="M310 860 L450 430 L590 860 Z" fill="#f59e0b" opacity="0.9"/>
+  <path d="M360 860 L450 520 L540 860 Z" fill="#fdba74"/>
+  <ellipse cx="450" cy="900" rx="140" ry="28" fill="#7c2d12"/>
+  <path d="M400 700 Q450 640 500 700 Q450 740 400 700" fill="#fde68a"/>
+  <path d="M420 250 Q450 180 480 250 Q510 310 560 340 Q500 330 450 360 Q400 330 340 340 Q390 310 420 250" fill="#e2e8f0" opacity="0.25"/>
+</svg>

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: infinity-games-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: infinity
+      POSTGRES_PASSWORD: infinity
+      POSTGRES_DB: infinity_games
+    ports:
+      - "5432:5432"
+    volumes:
+      - infinity_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U infinity -d infinity_games"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  infinity_pg_data:

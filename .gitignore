@@ -1,0 +1,54 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env*.example
+
+# Dependencies
+node_modules/
+
+# Next.js
+web/.next/
+web/out/
+
+# Build outputs
+dist/
+build/
+coverage/
+.turbo/
+.vercel/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local / generated
+.data/
+.postgres/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Prisma
+prisma/*.db
+prisma/*.db-journal
+
+# Test / cache
+.cache/
+.eslintcache
+.nyc_output/
+
+# OS
+*.swp
+*.swo
+
+# Embedded postgres / local data
+tmp/
+.temp/
