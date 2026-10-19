@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": "CubeSample",
+  "company": "Spark",
+  "version": "0.1.0",
+  "entryScene": "Scenes/Sample.sparkscene",
+  "graphics": {
+    "mode": "Adaptive",
+    "playerOverride": true,
+    "fixedTier": "High"
+  },
+  "scripts": [
+    "Scripts/**/*.cs"
+  ]
+}

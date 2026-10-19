@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Spark.ProjectFormat</RootNamespace>
+    <AssemblyName>Spark.ProjectFormat</AssemblyName>
+    <Description>Reading and writing *.sparkproj, *.sparkscene and *.sparkprefab. Plain JSON, versioned.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Spark.Core\Spark.Core.csproj" />
+    <ProjectReference Include="..\Spark.Rendering\Spark.Rendering.csproj" />
+    <ProjectReference Include="..\Spark.Engine\Spark.Engine.csproj" />
+  </ItemGroup>
+
+</Project>

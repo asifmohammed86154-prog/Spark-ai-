@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Spark.Tests</RootNamespace>
+    <AssemblyName>Spark.Tests</AssemblyName>
+    <Description>
+      Engine tests. A hand-rolled runner rather than a test framework: no NuGet packages, so the
+      suite runs from a clean clone with only the SDK (ADR-002). Exit code 0 = all passed.
+    </Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Spark.Core\Spark.Core.csproj" />
+    <ProjectReference Include="..\..\src\Spark.Rendering\Spark.Rendering.csproj" />
+    <ProjectReference Include="..\..\src\Spark.Engine\Spark.Engine.csproj" />
+    <ProjectReference Include="..\..\src\Spark.ProjectFormat\Spark.ProjectFormat.csproj" />
+    <ProjectReference Include="..\..\src\Spark.Editor\Spark.Editor.csproj" />
+    <ProjectReference Include="..\..\src\Spark.Runtime\Spark.Runtime.csproj" />
+  </ItemGroup>
+
+</Project>

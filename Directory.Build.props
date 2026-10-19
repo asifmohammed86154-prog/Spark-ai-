@@ -1,0 +1,34 @@
+<Project>
+
+  <!--
+    Shared build settings for every Spark project.
+
+    Deliberate choices:
+      * net8.0            - LTS runtime, available on Win/Linux/macOS, self-contained publish.
+      * ImplicitUsings off - explicit usings keep the skeleton readable and greppable.
+      * No PackageReference anywhere in src/ - the engine builds fully offline with just the SDK.
+        See docs/06-DECISIONS.md (ADR-002).
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!--
+      Nullable annotations are ON, but warnings are not errors yet. Re-enable
+      <WarningsAsErrors>nullable</WarningsAsErrors> once CI compiles the solution, so a single
+      annotation warning cannot block a build.
+    -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>portable</DebugType>
+    <RootNamespace>Spark</RootNamespace>
+    <Company>Spark Engine</Company>
+    <Product>Spark Engine</Product>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+</Project>

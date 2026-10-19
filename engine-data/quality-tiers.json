@@ -1,0 +1,157 @@
+{
+  "$comment": "Spark adaptive-graphics data. This file IS the graphics settings system: quality is derived from it at runtime, never hardcoded. Validated by tools/validate_repo.py.",
+  "format": 1,
+  "classification": {
+    "$comment": "composite = sum(weight * componentScore). Thresholds are checked high-to-low; first match wins.",
+    "weights": {
+      "gpuScore": 0.45,
+      "cpuScore": 0.2,
+      "memoryScore": 0.15,
+      "vramScore": 0.2
+    },
+    "thresholds": [
+      {
+        "minScore": 85,
+        "tier": "Ultra"
+      },
+      {
+        "minScore": 68,
+        "tier": "High"
+      },
+      {
+        "minScore": 48,
+        "tier": "Medium"
+      },
+      {
+        "minScore": 25,
+        "tier": "Low"
+      },
+      {
+        "minScore": 0,
+        "tier": "Minimal"
+      }
+    ]
+  },
+  "tiers": [
+    {
+      "name": "Minimal",
+      "renderScale": 0.5,
+      "shadowsEnabled": false,
+      "shadowResolution": 0,
+      "antiAliasing": 0,
+      "anisotropicFiltering": 1,
+      "textureMipBias": 4,
+      "drawDistance": 100,
+      "maxVisibleLights": 1,
+      "postProcessing": false,
+      "particleBudget": 200,
+      "targetFrameRate": 30,
+      "maxPixelCount": 921600
+    },
+    {
+      "name": "Low",
+      "renderScale": 0.7,
+      "shadowsEnabled": false,
+      "shadowResolution": 0,
+      "antiAliasing": 0,
+      "anisotropicFiltering": 2,
+      "textureMipBias": 3,
+      "drawDistance": 250,
+      "maxVisibleLights": 2,
+      "postProcessing": false,
+      "particleBudget": 1000,
+      "targetFrameRate": 45,
+      "maxPixelCount": 2073600
+    },
+    {
+      "name": "Medium",
+      "renderScale": 0.85,
+      "shadowsEnabled": true,
+      "shadowResolution": 1024,
+      "antiAliasing": 2,
+      "anisotropicFiltering": 4,
+      "textureMipBias": 2,
+      "drawDistance": 600,
+      "maxVisibleLights": 4,
+      "postProcessing": true,
+      "particleBudget": 5000,
+      "targetFrameRate": 60,
+      "maxPixelCount": 2073600
+    },
+    {
+      "name": "High",
+      "renderScale": 1.0,
+      "shadowsEnabled": true,
+      "shadowResolution": 2048,
+      "antiAliasing": 4,
+      "anisotropicFiltering": 8,
+      "textureMipBias": 1,
+      "drawDistance": 1200,
+      "maxVisibleLights": 8,
+      "postProcessing": true,
+      "particleBudget": 20000,
+      "targetFrameRate": 60,
+      "maxPixelCount": 3686400
+    },
+    {
+      "name": "Ultra",
+      "renderScale": 1.0,
+      "shadowsEnabled": true,
+      "shadowResolution": 4096,
+      "antiAliasing": 8,
+      "anisotropicFiltering": 16,
+      "textureMipBias": 0,
+      "drawDistance": 3000,
+      "maxVisibleLights": 16,
+      "postProcessing": true,
+      "particleBudget": 60000,
+      "targetFrameRate": 144,
+      "maxPixelCount": 8294400
+    }
+  ],
+  "governor": {
+    "$comment": "Runtime feedback loop. ewma is compared against 1000/targetFrameRate ms.",
+    "smoothingAlpha": 0.1,
+    "overshootRatio": 1.15,
+    "headroomRatio": 0.8,
+    "overshootSamplesRequired": 3,
+    "headroomSamplesRequired": 60,
+    "renderScaleStep": 0.05,
+    "renderScaleFloor": 0.5,
+    "renderScaleHardFloor": 0.25,
+    "tierDropCooldownFrames": 120
+  },
+  "gpuDatabaseNote": "Case-insensitive substring match, longest key wins. Score 0-100. Extend freely; no rebuild needed.",
+  "gpuDatabase": {
+    "RTX 4090": 100,
+    "RTX 4080": 95,
+    "RX 7900": 93,
+    "RTX 4070": 88,
+    "RX 7800": 86,
+    "RTX 3080": 84,
+    "RTX 4060": 79,
+    "RTX 3070": 78,
+    "RTX 3060": 74,
+    "RX 6700": 71,
+    "RTX 2060": 66,
+    "GTX 1660": 58,
+    "GTX 1060": 48,
+    "RX 580": 46,
+    "Arc A770": 76,
+    "Arc A750": 70,
+    "GTX 1050": 34,
+    "GTX 960": 28,
+    "Radeon 780M": 62,
+    "Radeon 680M": 55,
+    "Iris Xe": 42,
+    "UHD 770": 36,
+    "UHD 630": 26,
+    "Apple M3 Max": 92,
+    "Apple M2 Pro": 78,
+    "Apple M1": 64,
+    "Adreno": 20,
+    "Mali": 18,
+    "llvmpipe": 6,
+    "Software": 3
+  }
+}

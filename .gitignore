@@ -1,0 +1,26 @@
+# Build output
+bin/
+obj/
+artifacts/
+builds/
+*.user
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.suo
+
+# Spark project working data (regenerated, never authored by hand)
+Library/
+Temp/
+Logs/
+*.sparklog
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python tooling cache (tools/validate_repo.py)
+__pycache__/
+*.pyc

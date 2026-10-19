@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Spark.Runtime</RootNamespace>
+    <AssemblyName>Spark.Runtime</AssemblyName>
+    <Description>
+      Hosts a built Spark game: probes the machine, resolves quality, runs the loop, feeds the
+      governor. This is the code that runs on the player's computer.
+    </Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Spark.Core\Spark.Core.csproj" />
+    <ProjectReference Include="..\Spark.Rendering\Spark.Rendering.csproj" />
+    <ProjectReference Include="..\Spark.Engine\Spark.Engine.csproj" />
+    <ProjectReference Include="..\Spark.ProjectFormat\Spark.ProjectFormat.csproj" />
+  </ItemGroup>
+
+</Project>

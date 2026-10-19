@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "arena/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Repo checks (no SDK needed)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate structure, quality table, scenes, docs
+        run: python3 tools/validate_repo.py
+
+  build-and-test:
+    name: Build and test (.NET ${{ matrix.dotnet }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        dotnet: ["8.0.x"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+
+      # ADR-002: the engine has no NuGet dependencies, so this must succeed offline.
+      - name: Restore (offline, no packages)
+        run: dotnet restore Spark.sln
+
+      - name: Build
+        run: dotnet build Spark.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet run --project tests/Spark.Tests --configuration Release
+
+      - name: Doctor (adaptive-graphics decision chain)
+        run: dotnet run --project src/Spark.Cli --configuration Release -- doctor
+
+      # Same build, three simulated machines. The tier, render scale and frame time must differ.
+      - name: Run sample on a simulated weak machine
+        run: dotnet run --project src/Spark.Cli --configuration Release -- run samples/CubeSample --frames 300 --speed 0.3
+
+      - name: Run sample on a simulated strong machine
+        run: dotnet run --project src/Spark.Cli --configuration Release -- run samples/CubeSample --frames 300 --speed 5.0
+
+      - name: Scaffold a project
+        run: dotnet run --project src/Spark.Cli --configuration Release -- new CiSmoke

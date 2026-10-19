@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Spark.Editor</RootNamespace>
+    <AssemblyName>Spark.Editor</AssemblyName>
+    <Description>
+      Editor application model: hierarchy, inspector, viewport, project, console and the undo stack.
+      Deliberately has no UI dependency — a toolkit renders these models, it does not own them (ADR-007).
+    </Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Spark.Core\Spark.Core.csproj" />
+    <ProjectReference Include="..\Spark.Rendering\Spark.Rendering.csproj" />
+    <ProjectReference Include="..\Spark.Engine\Spark.Engine.csproj" />
+    <ProjectReference Include="..\Spark.ProjectFormat\Spark.ProjectFormat.csproj" />
+  </ItemGroup>
+
+</Project>

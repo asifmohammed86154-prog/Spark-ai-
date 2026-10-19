@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Spark.Rendering</RootNamespace>
+    <AssemblyName>Spark.Rendering</AssemblyName>
+    <Description>
+      Rendering abstraction plus Spark's adaptive-graphics subsystem: hardware probe, quality
+      classification, settings application and the runtime frame governor.
+    </Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Spark.Core\Spark.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    The quality table ships INSIDE the assembly so a built game carries its own graphics policy and
+    cannot be broken by a missing data file. engine-data/quality-tiers.json stays the single source
+    of truth; the CLI also copies it next to the game so it can be overridden per install.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\engine-data\quality-tiers.json" Link="quality-tiers.json">
+      <LogicalName>Spark.Rendering.quality-tiers.json</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

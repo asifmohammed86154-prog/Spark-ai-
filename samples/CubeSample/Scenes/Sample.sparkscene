@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "name": "Sample",
+  "objects": [
+    {
+      "id": 1,
+      "name": "Main Camera",
+      "tag": "MainCamera",
+      "layer": 0,
+      "active": true,
+      "parent": 0,
+      "transform": {
+        "position": [0.0, 1.6, -5.0],
+        "rotation": [0.0, 0.0, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "components": [
+        {
+          "type": "Camera",
+          "properties": {
+            "FieldOfView": 60.0,
+            "NearClipPlane": 0.1,
+            "FarClipPlane": 1000.0,
+            "BackgroundColor": "#181A20FF"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Directional Light",
+      "tag": "Untagged",
+      "layer": 0,
+      "active": true,
+      "parent": 0,
+      "transform": {
+        "position": [0.0, 3.0, 0.0],
+        "rotation": [50.0, -30.0, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "components": [
+        {
+          "type": "Light",
+          "properties": {
+            "Type": "Directional",
+            "Color": "#FFFFFFFF",
+            "Intensity": 1.0,
+            "Range": 10.0,
+            "CastsShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Ground",
+      "tag": "Untagged",
+      "layer": 0,
+      "active": true,
+      "parent": 0,
+      "transform": {
+        "position": [0.0, 0.0, 0.0],
+        "rotation": [0.0, 0.0, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "properties": {
+            "Tint": "#FFFFFFFF",
+            "CastsShadows": false,
+            "ReceivesShadows": true,
+            "mesh": "Quad",
+            "albedo": "#5A606CFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Cube",
+      "tag": "Untagged",
+      "layer": 0,
+      "active": true,
+      "parent": 0,
+      "transform": {
+        "position": [0.0, 0.5, 0.0],
+        "rotation": [0.0, 0.0, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "properties": {
+            "Tint": "#FFFFFFFF",
+            "CastsShadows": true,
+            "ReceivesShadows": true,
+            "mesh": "Cube",
+            "albedo": "#E28D3EFF"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Props",
+      "tag": "Untagged",
+      "layer": 0,
+      "active": true,
+      "parent": 0,
+      "transform": {
+        "position": [0.0, 0.0, 3.0],
+        "rotation": [0.0, 0.0, 0.0],
+        "scale": [1.0, 1.0, 1.0]
+      },
+      "components": []
+    },
+    {
+      "id": 6,
+      "name": "Pillar Left",
+      "tag": "Untagged",
+      "layer": 0,
+      "active": true,
+      "parent": 5,
+      "transform": {
+        "position": [-2.5, 1.0, 0.0],
+        "rotation": [0.0, 15.0, 0.0],
+        "scale": [0.5, 2.0, 0.5]
+      },
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "properties": {
+            "Tint": "#FFFFFFFF",
+            "CastsShadows": true,
+            "ReceivesShadows": true,
+            "mesh": "Cube",
+            "albedo": "#7FA6C9FF"
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Pillar Right",
+      "tag": "Untagged",
+      "layer": 0,
+      "active": true,
+      "parent": 5,
+      "transform": {
+        "position": [2.5, 1.0, 0.0],
+        "rotation": [0.0, -15.0, 0.0],
+        "scale": [0.5, 2.0, 0.5]
+      },
+      "components": [
+        {
+          "type": "MeshRenderer",
+          "properties": {
+            "Tint": "#FFFFFFFF",
+            "CastsShadows": true,
+            "ReceivesShadows": true,
+            "mesh": "Cube",
+            "albedo": "#7FA6C9FF"
+          }
+        }
+      ]
+    }
+  ]
+}

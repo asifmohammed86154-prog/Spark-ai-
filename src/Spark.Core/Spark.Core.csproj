@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Spark.Core</RootNamespace>
+    <AssemblyName>Spark.Core</AssemblyName>
+    <Description>Spark engine core: math, identifiers, events, pooling. No engine knowledge lives here.</Description>
+  </PropertyGroup>
+
+</Project>
