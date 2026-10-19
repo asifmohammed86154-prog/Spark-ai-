@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -523,6 +525,35 @@ def validate_docs() -> None:
     print(f"  {len(docs)} documents, all relative links resolve")
 
 
+# --------------------------------------------------------------------- preview
+
+def validate_preview() -> None:
+    section("Browser preview")
+
+    preview = ROOT / "preview"
+    if not check(preview.is_dir(), "preview/ is missing"):
+        return
+
+    node = shutil.which("node")
+    if node is None:
+        print("  skipped: node is not on PATH")
+        return
+
+    # The preview ports the C# adaptive-graphics code; these run the port against the real quality
+    # table, so a change to the data file that breaks the documented tiers fails here.
+    for script in ("tools/check-quality.mjs", "tools/check-preview.mjs"):
+        result = subprocess.run([node, str(preview / script)], capture_output=True, text=True)
+        tail = [line for line in result.stdout.strip().splitlines() if line.strip()]
+        status = tail[-1] if tail else "(no output)"
+        check(result.returncode == 0, f"node {script} failed: {status} {result.stderr.strip()[:300]}")
+        print(f"  {script}: {status}")
+
+    # node_modules is a build input, not source: it must never be committed.
+    gitignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    check("node_modules" in gitignore, ".gitignore does not exclude preview/node_modules")
+    print("  node_modules stays out of git")
+
+
 # --------------------------------------------------------------------- main
 
 def main() -> int:
@@ -535,6 +566,7 @@ def main() -> int:
     validate_scenes()
     validate_sources()
     validate_docs()
+    validate_preview()
 
     print()
     print("=" * 40)

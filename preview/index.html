@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spark Engine — preview</title>
+<link rel="stylesheet" href="./styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#9889;</text></svg>" />
+</head>
+<body>
+
+<header id="toolbar">
+  <div class="brand">
+    <span class="mark">⚡</span>
+    <div>
+      <strong>Spark</strong>
+      <small>3D engine preview · milestone M0</small>
+    </div>
+  </div>
+
+  <div class="transport">
+    <button id="btn-play" class="primary" title="Play / Pause (F5)">▶ Play</button>
+    <button id="btn-step" title="Advance one frame (F7)">⏭ Step</button>
+  </div>
+
+  <div class="readout">
+    <div class="chip" id="chip-tier"><span class="k">tier</span><span class="v">—</span></div>
+    <div class="chip" id="chip-scale"><span class="k">scale</span><span class="v">—</span></div>
+    <div class="chip" id="chip-fps"><span class="k">fps</span><span class="v">—</span></div>
+    <div class="chip" id="chip-draws"><span class="k">draws</span><span class="v">—</span></div>
+  </div>
+
+  <div class="machine">
+    <label for="sel-machine">Simulated machine</label>
+    <select id="sel-machine"><!-- populated from js/machines.js --></select>
+  </div>
+</header>
+
+<main>
+  <aside id="left" class="panel">
+    <h2>Hierarchy <span class="hint" id="scene-name"></span></h2>
+    <div id="hierarchy" class="tree"></div>
+
+    <h2>Project</h2>
+    <div id="project" class="files"></div>
+  </aside>
+
+  <section id="center">
+    <div id="viewport">
+      <canvas id="canvas"></canvas>
+
+      <div id="hud">
+        <div class="hud-title">Adaptive graphics <span id="hud-mode">Adaptive</span></div>
+        <div class="hud-grid" id="hud-grid"></div>
+        <div class="hud-bar"><div id="hud-bar-fill"></div><span id="hud-bar-label"></span></div>
+        <div class="hud-last" id="hud-last">governor idle</div>
+      </div>
+
+      <div id="viewport-overlay">
+        <span id="overlay-tool">Move</span>
+        <span id="overlay-hint">drag to orbit · scroll to zoom · click an object to select</span>
+      </div>
+    </div>
+
+    <div id="stress" class="strip">
+      <label>Scene density
+        <input type="range" id="rng-density" min="0" max="400" step="10" value="0" />
+        <output id="out-density">0</output>
+      </label>
+      <label>Particles
+        <input type="range" id="rng-particles" min="0" max="1" step="0.01" value="1" />
+        <output id="out-particles">on</output>
+      </label>
+      <label>Added frame load
+        <input type="range" id="rng-load" min="0" max="40" step="1" value="0" />
+        <output id="out-load">0 ms</output>
+      </label>
+      <button id="btn-reprobe" title="Re-run the hardware probe and re-classify">↻ Re-probe</button>
+    </div>
+  </section>
+
+  <aside id="right" class="panel">
+    <h2>Inspector <span class="hint" id="inspector-target">nothing selected</span></h2>
+    <div id="inspector"></div>
+
+    <h2>Why this tier?</h2>
+    <div id="scores"></div>
+  </aside>
+</main>
+
+<footer id="console">
+  <div class="console-head">
+    <span>Console</span>
+    <button id="btn-clear">Clear</button>
+  </div>
+  <div id="console-body"></div>
+</footer>
+
+<div id="boot">
+  <div class="boot-inner">
+    <div class="boot-mark">⚡</div>
+    <div id="boot-text">Starting Spark…</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

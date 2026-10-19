@@ -1,0 +1,15 @@
+{
+  "name": "spark-preview",
+  "version": "1.0.0",
+  "description": "Browser preview for the Spark engine: renders the real scene file with a JS port of the adaptive-graphics code.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.169.0"
+  },
+  "type": "module"
+}

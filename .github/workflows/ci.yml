@@ -8,15 +8,26 @@ on:
 
 jobs:
   validate:
-    name: Repo checks (no SDK needed)
+    name: Repo checks (no .NET SDK needed)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Validate structure, quality table, scenes, docs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Runs the structure checks plus the two preview checks: the adaptive-graphics port against the
+      # real quality table, and the preview's module/DOM wiring.
+      - name: Validate structure, quality table, scenes, docs, preview
         run: python3 tools/validate_repo.py
+
+      - name: Preview smoke test
+        run: |
+          node preview/tools/check-quality.mjs
+          node preview/tools/check-preview.mjs
 
   build-and-test:
     name: Build and test (.NET ${{ matrix.dotnet }})

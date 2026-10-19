@@ -24,3 +24,8 @@ Thumbs.db
 # Python tooling cache (tools/validate_repo.py)
 __pycache__/
 *.pyc
+
+# Preview dependencies (installed with `npm install` inside preview/).
+# package-lock.json IS committed; the packages themselves are not.
+node_modules/
+preview/npm-debug.log*
